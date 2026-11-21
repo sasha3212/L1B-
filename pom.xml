@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"> <!-- кінець тегу project -->
+    <modelVersion>4.0.0</modelVersion> <!-- версія формату pom -->
+    <parent> <!-- батьківський проєкт: дає версії всіх бібліотек Spring Boot -->
+        <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+        <artifactId>spring-boot-starter-parent</artifactId> <!-- сам батьківський pom Spring Boot -->
+        <version>3.4.13</version> <!-- версія Spring Boot -->
+        <relativePath/> <!-- не шукати батька локально, брати з Maven Central -->
+    </parent>
+    <groupId>com.ua</groupId> <!-- група нашого проєкту -->
+    <artifactId>cosmetics</artifactId> <!-- назва артефакту (jar) -->
+    <version>0.0.1-SNAPSHOT</version> <!-- версія нашого проєкту -->
+    <name>cosmetics</name> <!-- назва проєкту -->
+    <description>Навчальний магазин косметики на Spring Boot</description> <!-- опис проєкту -->
+
+    <properties> <!-- налаштування збірки -->
+        <java.version>21</java.version> <!-- версія Java -->
+    </properties>
+
+    <dependencies> <!-- список бібліотек -->
+        <dependency> <!-- одна бібліотека -->
+            <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+            <artifactId>spring-boot-starter-web</artifactId> <!-- веб: Spring MVC, вбудований Tomcat, JSON -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
+            <groupId>org.projectlombok</groupId> <!-- група бібліотеки -->
+            <artifactId>lombok</artifactId> <!-- Lombok генерує геттери, сеттери, конструктори -->
+            <optional>true</optional> <!-- не потрапляє в залежності інших проєктів -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
+            <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+            <artifactId>spring-boot-starter-test</artifactId> <!-- тести: JUnit 5, Mockito, AssertJ, MockMvc -->
+            <scope>test</scope> <!-- потрібна лише для тестів -->
+        </dependency>
+    </dependencies>
+
+    <build> <!-- блок збірки -->
+        <plugins> <!-- плагіни Maven -->
+            <plugin> <!-- один плагін -->
+                <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+                <artifactId>spring-boot-maven-plugin</artifactId> <!-- плагін Spring Boot: ./mvnw spring-boot:run і збірка jar -->
+            </plugin>
+        </plugins>
+    </build>
+</project>
