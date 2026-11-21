@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: cosmetics
+server:
+  port: 8080
