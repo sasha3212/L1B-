@@ -32,6 +32,18 @@ public class InMemoryProductRepository implements ProductRepository {
     }
 
     @Override
+    public List<Product> findByCategory(String category) {
+        return findAll().stream()
+                .filter(p -> p.getCategory().equalsIgnoreCase(category))
+                .toList();
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return store.remove(id) != null;
+    }
+
+    @Override
     public Optional<Product> findById(Long id) {
         return Optional.ofNullable(store.get(id));
     }
