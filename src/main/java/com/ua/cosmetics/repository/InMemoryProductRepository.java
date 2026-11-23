@@ -32,6 +32,18 @@ public class InMemoryProductRepository implements ProductRepository { // схо�
     }
 
     @Override // реалізація методу з інтерфейсу
+    public List<Product> findByCategory(String category) { // товари однієї категорії
+        return findAll().stream() // беремо всі товари
+                .filter(p -> p.getCategory().equalsIgnoreCase(category)) // залишаємо лише потрібну категорію, без урахування регістру
+                .toList(); // збираємо в список
+    }
+
+    @Override // реалізація методу з інтерфейсу
+    public boolean deleteById(Long id) { // видалення за id
+        return store.remove(id) != null; // true, якщо товар був і його видалили
+    }
+
+    @Override // реалізація методу з інтерфейсу
     public Optional<Product> findById(Long id) { // пошук за id
         return Optional.ofNullable(store.get(id)); // Optional.empty(), якщо товару немає
     }
