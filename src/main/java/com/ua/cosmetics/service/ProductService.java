@@ -1,8 +1,10 @@
 package com.ua.cosmetics.service;
 
+import com.ua.cosmetics.domain.Product;
 import com.ua.cosmetics.exception.ProductNotFoundException;
 import com.ua.cosmetics.repository.ProductRepository;
 import com.ua.cosmetics.web.dto.ProductDto;
+import com.ua.cosmetics.web.dto.ProductRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,13 +19,31 @@ public class ProductService {
         this.repository = repository;
     }
 
-    public List<ProductDto> findAll() {
-        return repository.findAll().stream().map(ProductDto::from).toList();
+    public List<ProductDto> findAll(String category) {
+        List<Product> products = (category == null || category.isBlank())
+                ? repository.findAll()
+                : repository.findByCategory(category);
+        return products.stream().map(ProductDto::from).toList();
     }
 
     public ProductDto findById(Long id) {
         return repository.findById(id)
                 .map(ProductDto::from)
                 .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+    public ProductDto create(ProductRequest request) {
+        return ProductDto.from(repository.save(request.toProduct(null)));
+    }
+
+    public ProductDto update(Long id, ProductRequest request) {
+        findById(id); // 404, якщо немає
+        return ProductDto.from(repository.save(request.toProduct(id)));
+    }
+
+    public void delete(Long id) {
+        if (!repository.deleteById(id)) {
+            throw new ProductNotFoundException(id);
+        }
     }
 }
