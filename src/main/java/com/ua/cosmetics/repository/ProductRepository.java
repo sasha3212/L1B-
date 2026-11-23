@@ -11,5 +11,10 @@ public interface ProductRepository { // інтерфейс сховища: се�
 
     Optional<Product> findById(Long id); // товар за id (може не бути)
 
+    List<Product> findByCategory(String category); // товари однієї категорії
+
     Product save(Product product); // зберегти новий або оновити існуючий
+
+    /** true — видалили, false — такого id не було. */
+    boolean deleteById(Long id); // видалити; false, якщо такого id немає
 }

@@ -1,8 +1,10 @@
 package com.ua.cosmetics.service; // пакет сервісів
 
+import com.ua.cosmetics.domain.Product; // сутність товару
 import com.ua.cosmetics.exception.ProductNotFoundException; // виняток «товар не знайдено»
 import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сховища товарів
 import com.ua.cosmetics.web.dto.ProductDto; // DTO товару для відповіді
+import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
 import org.springframework.stereotype.Service; // бін шару логіки
 
 import java.util.List; // список
@@ -17,13 +19,31 @@ public class ProductService { // сервіс товарів
         this.repository = repository; // запам'ятовуємо репозиторій
     }
 
-    public List<ProductDto> findAll() { // усі товари
-        return repository.findAll().stream().map(ProductDto::from).toList(); // беремо товари і перетворюємо на DTO
+    public List<ProductDto> findAll(String category) { // список з необов'язковим фільтром за категорією
+        List<Product> products = (category == null || category.isBlank()) // якщо категорії немає
+                ? repository.findAll() // то всі товари
+                : repository.findByCategory(category); // інакше лише цієї категорії
+        return products.stream().map(ProductDto::from).toList(); // перетворюємо на DTO
     }
 
     public ProductDto findById(Long id) { // один товар за id
         return repository.findById(id) // шукаємо в репозиторії
                 .map(ProductDto::from) // перетворюємо на DTO
                 .orElseThrow(() -> new ProductNotFoundException(id)); // немає товару → виняток (404)
+    }
+
+    public ProductDto create(ProductRequest request) { // створити товар
+        return ProductDto.from(repository.save(request.toProduct(null))); // id = null, репозиторій видасть новий
+    }
+
+    public ProductDto update(Long id, ProductRequest request) { // оновити товар
+        findById(id); // 404, якщо немає
+        return ProductDto.from(repository.save(request.toProduct(id))); // зберігаємо з тим самим id
+    }
+
+    public void delete(Long id) { // видалити товар
+        if (!repository.deleteById(id)) { // якщо видалити не вдалося
+            throw new ProductNotFoundException(id); // то товару не було → 404
+        }
     }
 }
