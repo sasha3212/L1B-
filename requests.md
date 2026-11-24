@@ -40,3 +40,15 @@ curl -s -X PUT http://localhost:8080/api/products/1 -H "Content-Type: applicatio
 ```bash
 curl -i -X DELETE http://localhost:8080/api/products/2
 ```
+
+## Помилки (400)
+
+Усі помилки мають вигляд `{"status":..., "message":"...", "details":[...]}`.
+
+```bash
+curl -s -X POST http://localhost:8080/api/products -H "Content-Type: application/json" -d '{"name":"","price":-1}'
+```
+
+```json
+{"status":400,"message":"Помилка валідації","details":["brand: бренд обов'язковий","category: категорія обов'язкова","name: назва обов'язкова","price: ціна має бути більшою за 0"]}
+```
