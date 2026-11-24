@@ -3,6 +3,7 @@ package com.ua.cosmetics.web;
 import com.ua.cosmetics.service.ProductService;
 import com.ua.cosmetics.web.dto.ProductDto;
 import com.ua.cosmetics.web.dto.ProductRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +24,7 @@ import java.util.List;
  * POST   /api/products              → створити, 201
  * PUT    /api/products/{id}         → оновити, 200
  * DELETE /api/products/{id}         → видалити, 204
+ * Немає id → 404, некоректні дані → 400 (див. GlobalExceptionHandler).
  */
 @RestController
 @RequestMapping("/api/products")
@@ -46,12 +48,12 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProductDto create(@RequestBody ProductRequest request) {
+    public ProductDto create(@Valid @RequestBody ProductRequest request) {
         return service.create(request);
     }
 
     @PutMapping("/{id}")
-    public ProductDto update(@PathVariable Long id, @RequestBody ProductRequest request) {
+    public ProductDto update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
         return service.update(id, request);
     }
 
