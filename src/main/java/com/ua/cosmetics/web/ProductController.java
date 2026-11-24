@@ -3,6 +3,7 @@ package com.ua.cosmetics.web; // пакет веб-шару
 import com.ua.cosmetics.service.ProductService; // сервіс товарів
 import com.ua.cosmetics.web.dto.ProductDto; // DTO товару для відповіді
 import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
+import jakarta.validation.Valid; // запускає перевірку об'єкта
 import org.springframework.http.HttpStatus; // HTTP-статуси (200, 404...)
 import org.springframework.web.bind.annotation.DeleteMapping; // обробник DELETE
 import org.springframework.web.bind.annotation.GetMapping; // обробник GET
@@ -23,6 +24,7 @@ import java.util.List; // список
  * POST   /api/products              → створити, 201
  * PUT    /api/products/{id}         → оновити, 200
  * DELETE /api/products/{id}         → видалити, 204
+ * Немає id → 404, некоректні дані → 400 (див. GlobalExceptionHandler).
  */
 @RestController // контролер, відповіді перетворюються на JSON
 @RequestMapping("/api/products") // усі шляхи починаються з /api/products
@@ -46,12 +48,12 @@ public class ProductController { // контролер товарів
 
     @PostMapping // POST /api/products
     @ResponseStatus(HttpStatus.CREATED) // статус 201 Created
-    public ProductDto create(@RequestBody ProductRequest request) { // тіло запиту (JSON) → ProductRequest
+    public ProductDto create(@Valid @RequestBody ProductRequest request) { // @Valid перевіряє поля ProductRequest
         return service.create(request); // створюємо товар
     }
 
     @PutMapping("/{id}") // PUT /api/products/{id}
-    public ProductDto update(@PathVariable Long id, @RequestBody ProductRequest request) { // id зі шляху, дані з тіла
+    public ProductDto update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) { // @Valid перевіряє поля ProductRequest
         return service.update(id, request); // оновлюємо товар
     }
 

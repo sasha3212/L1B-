@@ -24,6 +24,10 @@
             <artifactId>spring-boot-starter-web</artifactId> <!-- веб: Spring MVC, вбудований Tomcat, JSON -->
         </dependency>
         <dependency> <!-- одна бібліотека -->
+            <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+            <artifactId>spring-boot-starter-validation</artifactId> <!-- валідація: @NotBlank, @Valid та інші -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
             <groupId>org.projectlombok</groupId> <!-- група бібліотеки -->
             <artifactId>lombok</artifactId> <!-- Lombok генерує геттери, сеттери, конструктори -->
             <optional>true</optional> <!-- не потрапляє в залежності інших проєктів -->
