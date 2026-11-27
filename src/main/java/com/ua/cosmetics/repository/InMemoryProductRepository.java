@@ -1,6 +1,7 @@
 package com.ua.cosmetics.repository; // пакет репозиторіїв
 
 import com.ua.cosmetics.domain.Product; // сутність товару
+import org.springframework.context.annotation.Profile; // бін лише для певного профілю
 import org.springframework.stereotype.Repository; // бін шару даних
 
 import java.math.BigDecimal; // точне десяткове число для грошей
@@ -11,8 +12,12 @@ import java.util.Optional; // контейнер «значення може б�
 import java.util.concurrent.ConcurrentHashMap; // потокобезпечний словник
 import java.util.concurrent.atomic.AtomicLong; // потокобезпечний лічильник
 
-/** Товари в пам'яті (Map). Після перезапуску дані повертаються до стартових. */
+/**
+ * Товари в пам'яті (Map). Працює лише з профілем inmemory:
+ * ./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
+ */
 @Repository // бін шару даних
+@Profile("inmemory") // працює лише з профілем inmemory
 public class InMemoryProductRepository implements ProductRepository { // сховище товарів у пам'яті
 
     private final Map<Long, Product> store = new ConcurrentHashMap<>(); // словник id → товар
