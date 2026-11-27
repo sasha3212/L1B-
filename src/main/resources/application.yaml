@@ -1,5 +1,14 @@
 spring: # налаштування Spring
   application: # блок застосунку
     name: cosmetics # назва застосунку
+  # PostgreSQL з docker-compose.yml
+  datasource: # підключення до бази
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/cosmetics} # адреса бази (можна перевизначити змінною середовища)
+    username: cosmetics # логін до бази
+    password: cosmetics # пароль до бази
+  jpa: # налаштування JPA
+    hibernate: # налаштування Hibernate
+      ddl-auto: update   # Hibernate сам створює таблицю products
+    open-in-view: false # не тримати з'єднання з базою весь HTTP-запит
 server: # налаштування вбудованого сервера
   port: 8080 # порт, на якому працює застосунок

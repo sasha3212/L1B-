@@ -6,11 +6,13 @@ import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сх
 import com.ua.cosmetics.web.dto.ProductDto; // DTO товару для відповіді
 import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
 import org.springframework.stereotype.Service; // бін шару логіки
+import org.springframework.transaction.annotation.Transactional; // транзакції
 
 import java.util.List; // список
 
 /** Бізнес-логіка товарів. */
 @Service // бін шару логіки
+@Transactional // кожен метод виконується в транзакції
 public class ProductService { // сервіс товарів
 
     private final ProductRepository repository; // репозиторій, з яким працює сервіс
