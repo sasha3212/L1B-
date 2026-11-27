@@ -1,6 +1,7 @@
 package com.ua.cosmetics.repository;
 
 import com.ua.cosmetics.domain.Product;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
@@ -11,8 +12,12 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** Товари в пам'яті (Map). Після перезапуску дані повертаються до стартових. */
+/**
+ * Товари в пам'яті (Map). Працює лише з профілем inmemory:
+ * ./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
+ */
 @Repository
+@Profile("inmemory")
 public class InMemoryProductRepository implements ProductRepository {
 
     private final Map<Long, Product> store = new ConcurrentHashMap<>();

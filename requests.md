@@ -1,6 +1,6 @@
 # Запити до API магазину косметики
 
-Запуск: `./mvnw spring-boot:run`. База: `http://localhost:8080`.
+Запуск: `docker compose up -d` і `./mvnw spring-boot:run`. База: `http://localhost:8080`.
 
 ## Усі товари
 
