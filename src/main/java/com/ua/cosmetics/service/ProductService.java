@@ -6,11 +6,13 @@ import com.ua.cosmetics.repository.ProductRepository;
 import com.ua.cosmetics.web.dto.ProductDto;
 import com.ua.cosmetics.web.dto.ProductRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 /** Бізнес-логіка товарів. */
 @Service
+@Transactional
 public class ProductService {
 
     private final ProductRepository repository;

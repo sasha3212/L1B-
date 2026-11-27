@@ -1,5 +1,14 @@
 spring:
   application:
     name: cosmetics
+  # PostgreSQL з docker-compose.yml
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/cosmetics}
+    username: cosmetics
+    password: cosmetics
+  jpa:
+    hibernate:
+      ddl-auto: update   # Hibernate сам створює таблицю products
+    open-in-view: false
 server:
   port: 8080

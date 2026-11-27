@@ -2,7 +2,22 @@
 
 Навчальний REST API на Spring Boot 3.4 / Java 21.
 
-Запуск: `./mvnw spring-boot:run`, далі `http://localhost:8080`.
+Запуск:
+
+```bash
+docker compose up -d        # PostgreSQL
+./mvnw spring-boot:run      # застосунок на http://localhost:8080
+```
+
+Без бази (дані в пам'яті): `./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory`.
+
+## PostgreSQL і JPA (ПЗ 2.1)
+
+- `Product` — JPA-сутність, таблиця `products`.
+- `ProductJpaRepository` — Spring Data; `JpaProductRepository` (`@Primary`) реалізує наш `ProductRepository`.
+- Сервіс і контролер не змінились: вони залежать від інтерфейсу (DIP).
+- `DataSeeder` додає 3 товари, якщо таблиця порожня. Дані зберігаються після перезапуску.
+- `ProductApiIntegrationTest` перевіряє запис у справжній PostgreSQL (Testcontainers, потрібен Docker).
 
 ## Тести (ПЗ 1.4)
 

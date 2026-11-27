@@ -1,0 +1,17 @@
+# База:     docker compose up -d
+# Зупинка:  docker compose down      (дані лишаються у volume)
+# Стерти:   docker compose down -v
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cosmetics
+      POSTGRES_USER: cosmetics
+      POSTGRES_PASSWORD: cosmetics
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
