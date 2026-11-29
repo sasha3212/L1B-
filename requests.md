@@ -52,3 +52,26 @@ curl -s -X POST http://localhost:8080/api/products -H "Content-Type: application
 ```json
 {"status":400,"message":"Помилка валідації","details":["brand: бренд обов'язковий","category: категорія обов'язкова","name: назва обов'язкова","price: ціна має бути більшою за 0"]}
 ```
+
+## Сторінка з сортуванням (200 або 400)
+
+```bash
+curl -s "http://localhost:8080/api/products/page?page=0&size=5&sort=price,desc"
+curl -s "http://localhost:8080/api/products/page?sort=color"   # 400
+```
+
+```json
+{"content":[{"id":8,"name":"Сонцезахисний крем SPF 50",...}],"page":0,"size":5,"totalElements":12,"totalPages":3}
+```
+
+## Дешеві товари (SQL VIEW)
+
+```bash
+curl -s "http://localhost:8080/api/products/cheap"
+```
+
+## Кількість товарів бренду (функція БД)
+
+```bash
+curl -s "http://localhost:8080/api/products/count?brand=Nivea"   # {"brand":"Nivea","count":3}
+```

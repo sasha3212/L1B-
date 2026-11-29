@@ -9,14 +9,11 @@ docker compose up -d        # PostgreSQL
 ./mvnw spring-boot:run      # застосунок на http://localhost:8080
 ```
 
-Без бази (дані в пам'яті): `./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory`.
-
 ## PostgreSQL і JPA (ПЗ 2.1)
 
 - `Product` — JPA-сутність, таблиця `products`.
 - `ProductJpaRepository` — Spring Data; `JpaProductRepository` (`@Primary`) реалізує наш `ProductRepository`.
 - Сервіс і контролер не змінились: вони залежать від інтерфейсу (DIP).
-- `DataSeeder` додає 3 товари, якщо таблиця порожня. Дані зберігаються після перезапуску.
 - `ProductApiIntegrationTest` перевіряє запис у справжній PostgreSQL (Testcontainers, потрібен Docker).
 
 ## Тести (ПЗ 1.4)
@@ -34,7 +31,16 @@ docker compose up -d        # PostgreSQL
 |---|---|---|
 | `ProductService` | `ProductServiceTest` | список, фільтр, пошук за id, створення, 404 при оновленні й видаленні |
 | `ProductController` + `GlobalExceptionHandler` | `ProductControllerTest` | 200, 201, 400 (валідація, JSON, тип id), 404 |
-| `InMemoryProductRepository` | `InMemoryProductRepositoryTest` | стартові дані, новий id, фільтр без регістру, видалення |
+| `JpaProductRepository` | `ProductApiIntegrationTest` | запис у PostgreSQL |
 | `ProductDto`, `ProductRequest` | через тести сервісу і контролера | перетворення з/у `Product` |
 
 Не покрито: запуск `main` (лише `contextLoads`).
+
+## Liquibase, пагінація, view і функція (ПЗ 2.3)
+
+- Схему і дані створює Liquibase (`src/main/resources/db/changelog`), Hibernate лише перевіряє (`ddl-auto: validate`).
+  - `001` — таблиця `products`, `002` — 12 товарів, `003` — view `products_cheap` і функція `count_products_by_brand`.
+- `GET /api/products/page?page=0&size=5&sort=price,desc&category=...` — сторінка (`size` не більше 50).
+- `GET /api/products/cheap` — товари дешевші за 200 грн із view.
+- `GET /api/products/count?brand=Nivea` — виклик функції БД.
+- In-memory репозиторій прибрано: дані тепер лише в базі.

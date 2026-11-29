@@ -3,6 +3,8 @@ package com.ua.cosmetics.repository.jpa; // пакет JPA-репозиторі�
 import com.ua.cosmetics.domain.Product; // сутність товару
 import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сховища товарів
 import org.springframework.context.annotation.Primary; // бін за замовчуванням, якщо їх кілька
+import org.springframework.data.domain.Page; // сторінка результатів
+import org.springframework.data.domain.Pageable; // параметри сторінки: номер, розмір, сортування
 import org.springframework.data.domain.Sort; // сортування
 import org.springframework.stereotype.Repository; // бін шару даних
 
@@ -31,6 +33,23 @@ public class JpaProductRepository implements ProductRepository { // наш ре�
     @Override // реалізація методу з інтерфейсу
     public List<Product> findByCategory(String category) { // товари категорії
         return jpa.findByCategoryIgnoreCaseOrderById(category); // запит з назви методу
+    }
+
+    @Override // реалізація методу з інтерфейсу
+    public Page<Product> findPage(String category, Pageable pageable) { // сторінка товарів
+        return (category == null || category.isBlank()) // якщо категорії немає
+                ? jpa.findAll(pageable) // то вся таблиця
+                : jpa.findByCategoryIgnoreCase(category, pageable); // інакше лише категорія
+    }
+
+    @Override // реалізація методу з інтерфейсу
+    public Page<Product> findCheap(Pageable pageable) { // дешеві товари
+        return jpa.findCheap(pageable); // читаємо VIEW
+    }
+
+    @Override // реалізація методу з інтерфейсу
+    public long countByBrand(String brand) { // кількість товарів бренду
+        return jpa.countByBrand(brand); // викликаємо функцію БД
     }
 
     @Override // реалізація методу з інтерфейсу
