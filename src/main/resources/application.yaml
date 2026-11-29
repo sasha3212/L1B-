@@ -8,7 +8,13 @@ spring: # налаштування Spring
     password: cosmetics # пароль до бази
   jpa: # налаштування JPA
     hibernate: # налаштування Hibernate
-      ddl-auto: update   # Hibernate сам створює таблицю products
+      ddl-auto: validate   # схему робить Liquibase, Hibernate лише перевіряє
     open-in-view: false # не тримати з'єднання з базою весь HTTP-запит
+  liquibase: # налаштування Liquibase
+    change-log: classpath:db/changelog/db.changelog-master.yaml # головний файл зі списком міграцій
+  data: # налаштування Spring Data
+    web: # веб-частина Spring Data
+      pageable: # налаштування пагінації
+        max-page-size: 50 # більше 50 на сторінку не віддаємо
 server: # налаштування вбудованого сервера
   port: 8080 # порт, на якому працює застосунок

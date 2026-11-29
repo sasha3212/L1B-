@@ -3,8 +3,11 @@ package com.ua.cosmetics.service; // пакет сервісів
 import com.ua.cosmetics.domain.Product; // сутність товару
 import com.ua.cosmetics.exception.ProductNotFoundException; // виняток «товар не знайдено»
 import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сховища товарів
+import com.ua.cosmetics.web.dto.PageDto; // DTO однієї сторінки
 import com.ua.cosmetics.web.dto.ProductDto; // DTO товару для відповіді
 import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
+import org.springframework.data.domain.PageRequest; // запит на конкретну сторінку
+import org.springframework.data.domain.Pageable; // параметри сторінки: номер, розмір, сортування
 import org.springframework.stereotype.Service; // бін шару логіки
 import org.springframework.transaction.annotation.Transactional; // транзакції
 
@@ -26,6 +29,18 @@ public class ProductService { // сервіс товарів
                 ? repository.findAll() // то всі товари
                 : repository.findByCategory(category); // інакше лише цієї категорії
         return products.stream().map(ProductDto::from).toList(); // перетворюємо на DTO
+    }
+
+    public PageDto<ProductDto> findPage(String category, Pageable pageable) { // сторінка товарів
+        return PageDto.from(repository.findPage(category, pageable).map(ProductDto::from)); // беремо сторінку і перетворюємо кожен товар на DTO
+    }
+
+    public PageDto<ProductDto> findCheap(int page, int size) { // сторінка дешевих товарів
+        return PageDto.from(repository.findCheap(PageRequest.of(page, size)).map(ProductDto::from)); // PageRequest.of(page, size) — номер і розмір сторінки
+    }
+
+    public long countByBrand(String brand) { // кількість товарів бренду
+        return repository.countByBrand(brand); // викликаємо функцію БД через репозиторій
     }
 
     public ProductDto findById(Long id) { // один товар за id

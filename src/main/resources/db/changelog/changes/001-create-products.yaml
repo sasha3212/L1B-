@@ -1,0 +1,14 @@
+databaseChangeLog: # список міграцій
+  - changeSet: # одна міграція
+      id: 001-create-products # унікальний id міграції
+      author: cosmetics # автор
+      changes: # що змінюємо
+        - createTable: # створити таблицю
+            tableName: products # назва таблиці
+            columns: # колонки
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true } } # id: число, автоінкремент, первинний ключ
+              - column: { name: name, type: VARCHAR(255), constraints: { nullable: false } } # назва, обов'язкова
+              - column: { name: brand, type: VARCHAR(255), constraints: { nullable: false } } # бренд, обов'язковий
+              - column: { name: category, type: VARCHAR(255), constraints: { nullable: false } } # категорія, обов'язкова
+              - column: { name: price, type: "NUMERIC(10,2)", constraints: { nullable: false } } # ціна: 10 цифр, 2 після коми
+              - column: { name: description, type: VARCHAR(1000) } # опис, до 1000 символів

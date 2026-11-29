@@ -1,6 +1,8 @@
 package com.ua.cosmetics.repository; // пакет репозиторіїв
 
 import com.ua.cosmetics.domain.Product; // сутність товару
+import org.springframework.data.domain.Page; // сторінка результатів
+import org.springframework.data.domain.Pageable; // параметри сторінки: номер, розмір, сортування
 
 import java.util.List; // список
 import java.util.Optional; // контейнер «значення може бути відсутнє»
@@ -12,6 +14,12 @@ public interface ProductRepository { // інтерфейс сховища: се�
     Optional<Product> findById(Long id); // товар за id (може не бути)
 
     List<Product> findByCategory(String category); // товари однієї категорії
+
+    Page<Product> findPage(String category, Pageable pageable); // сторінка товарів з необов'язковим фільтром
+
+    Page<Product> findCheap(Pageable pageable); // сторінка дешевих товарів (з VIEW)
+
+    long countByBrand(String brand); // кількість товарів бренду (функція БД)
 
     Product save(Product product); // зберегти новий або оновити існуючий
 

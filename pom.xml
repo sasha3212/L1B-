@@ -37,6 +37,10 @@
             <scope>runtime</scope> <!-- потрібна лише під час запуску, не для компіляції -->
         </dependency>
         <dependency> <!-- одна бібліотека -->
+            <groupId>org.liquibase</groupId> <!-- група Liquibase -->
+            <artifactId>liquibase-core</artifactId> <!-- Liquibase: міграції бази -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
             <groupId>org.projectlombok</groupId> <!-- група бібліотеки -->
             <artifactId>lombok</artifactId> <!-- Lombok генерує геттери, сеттери, конструктори -->
             <optional>true</optional> <!-- не потрапляє в залежності інших проєктів -->

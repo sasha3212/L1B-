@@ -1,0 +1,102 @@
+# Стартові дані: 12 товарів (size=5 → 3 сторінки).
+databaseChangeLog: # список міграцій
+  - changeSet: # одна міграція
+      id: 002-seed-products # id міграції
+      author: cosmetics # автор
+      changes: # що змінюємо
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Зволожувальний крем" } # назва
+              - column: { name: brand,       value: "Nivea" } # бренд
+              - column: { name: category,    value: "Догляд за обличчям" } # категорія
+              - column: { name: price,       valueNumeric: 189.00 } # ціна
+              - column: { name: description, value: "Легкий крем для щоденного догляду." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Туш для вій" } # назва
+              - column: { name: brand,       value: "Maybelline" } # бренд
+              - column: { name: category,    value: "Макіяж" } # категорія
+              - column: { name: price,       valueNumeric: 320.00 } # ціна
+              - column: { name: description, value: "Об'єм і подовження вій." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Шампунь" } # назва
+              - column: { name: brand,       value: "L'Oreal" } # бренд
+              - column: { name: category,    value: "Догляд за волоссям" } # категорія
+              - column: { name: price,       valueNumeric: 215.50 } # ціна
+              - column: { name: description, value: "Для фарбованого волосся." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Міцелярна вода" } # назва
+              - column: { name: brand,       value: "Garnier" } # бренд
+              - column: { name: category,    value: "Догляд за обличчям" } # категорія
+              - column: { name: price,       valueNumeric: 149.00 } # ціна
+              - column: { name: description, value: "Очищення та зняття макіяжу." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Помада матова" } # назва
+              - column: { name: brand,       value: "MAC" } # бренд
+              - column: { name: category,    value: "Макіяж" } # категорія
+              - column: { name: price,       valueNumeric: 650.00 } # ціна
+              - column: { name: description, value: "Стійка матова помада." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Бальзам для волосся" } # назва
+              - column: { name: brand,       value: "L'Oreal" } # бренд
+              - column: { name: category,    value: "Догляд за волоссям" } # категорія
+              - column: { name: price,       valueNumeric: 199.00 } # ціна
+              - column: { name: description, value: "Живлення і блиск волосся." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Тональний крем" } # назва
+              - column: { name: brand,       value: "Maybelline" } # бренд
+              - column: { name: category,    value: "Макіяж" } # категорія
+              - column: { name: price,       valueNumeric: 389.00 } # ціна
+              - column: { name: description, value: "Легке покриття на весь день." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Сонцезахисний крем SPF 50" } # назва
+              - column: { name: brand,       value: "La Roche-Posay" } # бренд
+              - column: { name: category,    value: "Догляд за обличчям" } # категорія
+              - column: { name: price,       valueNumeric: 720.00 } # ціна
+              - column: { name: description, value: "Захист від сонця для чутливої шкіри." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Гель для душу" } # назва
+              - column: { name: brand,       value: "Nivea" } # бренд
+              - column: { name: category,    value: "Догляд за тілом" } # категорія
+              - column: { name: price,       valueNumeric: 99.00 } # ціна
+              - column: { name: description, value: "Свіжий аромат." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Лосьйон для тіла" } # назва
+              - column: { name: brand,       value: "Nivea" } # бренд
+              - column: { name: category,    value: "Догляд за тілом" } # категорія
+              - column: { name: price,       valueNumeric: 175.00 } # ціна
+              - column: { name: description, value: "Зволоження шкіри тіла." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Олія для волосся" } # назва
+              - column: { name: brand,       value: "Garnier" } # бренд
+              - column: { name: category,    value: "Догляд за волоссям" } # категорія
+              - column: { name: price,       valueNumeric: 259.00 } # ціна
+              - column: { name: description, value: "Для сухих кінчиків." } # опис
+        - insert: # вставити рядок
+            tableName: products # у таблицю products
+            columns: # значення колонок
+              - column: { name: name,        value: "Тіні для повік" } # назва
+              - column: { name: brand,       value: "Maybelline" } # бренд
+              - column: { name: category,    value: "Макіяж" } # категорія
+              - column: { name: price,       valueNumeric: 299.00 } # ціна
+              - column: { name: description, value: "Палетка з 12 відтінків." } # опис
