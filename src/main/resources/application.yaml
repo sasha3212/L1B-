@@ -8,7 +8,13 @@ spring:
     password: cosmetics
   jpa:
     hibernate:
-      ddl-auto: update   # Hibernate сам створює таблицю products
+      ddl-auto: validate   # схему робить Liquibase, Hibernate лише перевіряє
     open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    web:
+      pageable:
+        max-page-size: 50
 server:
   port: 8080
