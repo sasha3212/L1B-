@@ -2,9 +2,11 @@ package com.ua.cosmetics.web;
 
 import com.ua.cosmetics.exception.ProductNotFoundException;
 import com.ua.cosmetics.web.dto.ErrorResponse;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -36,6 +38,19 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse badJson() {
         return new ErrorResponse(400, "Некоректний JSON");
+    }
+
+    /** ?sort=color — такого поля немає. */
+    @ExceptionHandler(PropertyReferenceException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse badSort(PropertyReferenceException ex) {
+        return new ErrorResponse(400, "Не можна сортувати за полем '" + ex.getPropertyName() + "'");
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse missingParam(MissingServletRequestParameterException ex) {
+        return new ErrorResponse(400, "Не вказано параметр '" + ex.getParameterName() + "'");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)

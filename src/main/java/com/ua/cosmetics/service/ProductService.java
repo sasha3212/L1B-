@@ -3,8 +3,11 @@ package com.ua.cosmetics.service;
 import com.ua.cosmetics.domain.Product;
 import com.ua.cosmetics.exception.ProductNotFoundException;
 import com.ua.cosmetics.repository.ProductRepository;
+import com.ua.cosmetics.web.dto.PageDto;
 import com.ua.cosmetics.web.dto.ProductDto;
 import com.ua.cosmetics.web.dto.ProductRequest;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +29,18 @@ public class ProductService {
                 ? repository.findAll()
                 : repository.findByCategory(category);
         return products.stream().map(ProductDto::from).toList();
+    }
+
+    public PageDto<ProductDto> findPage(String category, Pageable pageable) {
+        return PageDto.from(repository.findPage(category, pageable).map(ProductDto::from));
+    }
+
+    public PageDto<ProductDto> findCheap(int page, int size) {
+        return PageDto.from(repository.findCheap(PageRequest.of(page, size)).map(ProductDto::from));
+    }
+
+    public long countByBrand(String brand) {
+        return repository.countByBrand(brand);
     }
 
     public ProductDto findById(Long id) {

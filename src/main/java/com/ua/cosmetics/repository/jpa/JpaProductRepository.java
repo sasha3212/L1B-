@@ -3,6 +3,8 @@ package com.ua.cosmetics.repository.jpa;
 import com.ua.cosmetics.domain.Product;
 import com.ua.cosmetics.repository.ProductRepository;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
@@ -31,6 +33,23 @@ public class JpaProductRepository implements ProductRepository {
     @Override
     public List<Product> findByCategory(String category) {
         return jpa.findByCategoryIgnoreCaseOrderById(category);
+    }
+
+    @Override
+    public Page<Product> findPage(String category, Pageable pageable) {
+        return (category == null || category.isBlank())
+                ? jpa.findAll(pageable)
+                : jpa.findByCategoryIgnoreCase(category, pageable);
+    }
+
+    @Override
+    public Page<Product> findCheap(Pageable pageable) {
+        return jpa.findCheap(pageable);
+    }
+
+    @Override
+    public long countByBrand(String brand) {
+        return jpa.countByBrand(brand);
     }
 
     @Override

@@ -1,0 +1,102 @@
+# Стартові дані: 12 товарів (size=5 → 3 сторінки).
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-products
+      author: cosmetics
+      changes:
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Зволожувальний крем" }
+              - column: { name: brand,       value: "Nivea" }
+              - column: { name: category,    value: "Догляд за обличчям" }
+              - column: { name: price,       valueNumeric: 189.00 }
+              - column: { name: description, value: "Легкий крем для щоденного догляду." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Туш для вій" }
+              - column: { name: brand,       value: "Maybelline" }
+              - column: { name: category,    value: "Макіяж" }
+              - column: { name: price,       valueNumeric: 320.00 }
+              - column: { name: description, value: "Об'єм і подовження вій." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Шампунь" }
+              - column: { name: brand,       value: "L'Oreal" }
+              - column: { name: category,    value: "Догляд за волоссям" }
+              - column: { name: price,       valueNumeric: 215.50 }
+              - column: { name: description, value: "Для фарбованого волосся." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Міцелярна вода" }
+              - column: { name: brand,       value: "Garnier" }
+              - column: { name: category,    value: "Догляд за обличчям" }
+              - column: { name: price,       valueNumeric: 149.00 }
+              - column: { name: description, value: "Очищення та зняття макіяжу." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Помада матова" }
+              - column: { name: brand,       value: "MAC" }
+              - column: { name: category,    value: "Макіяж" }
+              - column: { name: price,       valueNumeric: 650.00 }
+              - column: { name: description, value: "Стійка матова помада." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Бальзам для волосся" }
+              - column: { name: brand,       value: "L'Oreal" }
+              - column: { name: category,    value: "Догляд за волоссям" }
+              - column: { name: price,       valueNumeric: 199.00 }
+              - column: { name: description, value: "Живлення і блиск волосся." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Тональний крем" }
+              - column: { name: brand,       value: "Maybelline" }
+              - column: { name: category,    value: "Макіяж" }
+              - column: { name: price,       valueNumeric: 389.00 }
+              - column: { name: description, value: "Легке покриття на весь день." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Сонцезахисний крем SPF 50" }
+              - column: { name: brand,       value: "La Roche-Posay" }
+              - column: { name: category,    value: "Догляд за обличчям" }
+              - column: { name: price,       valueNumeric: 720.00 }
+              - column: { name: description, value: "Захист від сонця для чутливої шкіри." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Гель для душу" }
+              - column: { name: brand,       value: "Nivea" }
+              - column: { name: category,    value: "Догляд за тілом" }
+              - column: { name: price,       valueNumeric: 99.00 }
+              - column: { name: description, value: "Свіжий аромат." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Лосьйон для тіла" }
+              - column: { name: brand,       value: "Nivea" }
+              - column: { name: category,    value: "Догляд за тілом" }
+              - column: { name: price,       valueNumeric: 175.00 }
+              - column: { name: description, value: "Зволоження шкіри тіла." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Олія для волосся" }
+              - column: { name: brand,       value: "Garnier" }
+              - column: { name: category,    value: "Догляд за волоссям" }
+              - column: { name: price,       valueNumeric: 259.00 }
+              - column: { name: description, value: "Для сухих кінчиків." }
+        - insert:
+            tableName: products
+            columns:
+              - column: { name: name,        value: "Тіні для повік" }
+              - column: { name: brand,       value: "Maybelline" }
+              - column: { name: category,    value: "Макіяж" }
+              - column: { name: price,       valueNumeric: 299.00 }
+              - column: { name: description, value: "Палетка з 12 відтінків." }
