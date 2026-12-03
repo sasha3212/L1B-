@@ -22,6 +22,14 @@ public interface ProductJpaRepository extends JpaRepository<Product, Long> { // 
            nativeQuery = true) // SQL бази, а не JPQL
     Page<Product> findCheap(Pageable pageable); // сторінка дешевих товарів
 
+    /** Повнотекстовий пошук: усі слова мають збігтися, найрелевантніші — першими. */
+    @Query(value = """
+            SELECT * FROM products
+            WHERE search_vector @@ plainto_tsquery('simple', :q)
+            ORDER BY ts_rank(search_vector, plainto_tsquery('simple', :q)) DESC, id
+            """, nativeQuery = true) // нативний SQL
+    List<Product> search(String q); // пошук за текстом
+
     /** Викликаємо функцію БД. */
     @Query(value = "SELECT count_products_by_brand(:brand)", nativeQuery = true) // викликаємо функцію БД
     long countByBrand(String brand); // кількість товарів бренду

@@ -43,6 +43,13 @@ public class ProductService { // сервіс товарів
         return repository.countByBrand(brand); // викликаємо функцію БД через репозиторій
     }
 
+    public List<ProductDto> search(String query) { // повнотекстовий пошук
+        if (query == null || query.isBlank()) { // порожній запит
+            return List.of(); // нічого не шукаємо
+        }
+        return repository.search(query.trim()).stream().map(ProductDto::from).toList(); // прибираємо пробіли по краях і шукаємо
+    }
+
     public ProductDto findById(Long id) { // один товар за id
         return repository.findById(id) // шукаємо в репозиторії
                 .map(ProductDto::from) // перетворюємо на DTO

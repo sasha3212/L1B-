@@ -1,0 +1,21 @@
+# Повнотекстовий пошук. search_vector — згенерована колонка: PostgreSQL сам
+# перераховує її при кожній зміні рядка, тригер не потрібен.
+# Вага: слово в назві (A) важливіше, ніж у бренді (B) чи описі (C).
+# Конфіг 'simple': без стемінгу (вбудованого українського немає).
+# У сутності Product колонки немає — її використовує лише база.
+databaseChangeLog: # список міграцій
+  - changeSet: # одна міграція
+      id: 004-fts-search-vector # id міграції
+      author: cosmetics # автор
+      changes: # що змінюємо
+        - sql: # виконати SQL
+            sql: >- # SQL нижче додає колонку search_vector, яку база рахує сама
+              ALTER TABLE products ADD COLUMN search_vector tsvector
+              GENERATED ALWAYS AS (
+                  setweight(to_tsvector('simple', coalesce(name, '')), 'A')
+               || setweight(to_tsvector('simple', coalesce(brand, '')), 'B')
+               || setweight(to_tsvector('simple', coalesce(description, '')), 'C')
+              ) STORED
+        # GIN-індекс: пошук без перегляду всіх рядків
+        - sql: # виконати SQL
+            sql: CREATE INDEX idx_products_search_vector ON products USING GIN (search_vector) # GIN-індекс для швидкого пошуку

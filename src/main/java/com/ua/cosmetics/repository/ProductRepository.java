@@ -21,6 +21,8 @@ public interface ProductRepository { // інтерфейс сховища: се�
 
     long countByBrand(String brand); // кількість товарів бренду (функція БД)
 
+    List<Product> search(String query); // повнотекстовий пошук
+
     Product save(Product product); // зберегти новий або оновити існуючий
 
     /** true — видалили, false — такого id не було. */

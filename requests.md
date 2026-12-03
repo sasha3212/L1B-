@@ -75,3 +75,10 @@ curl -s "http://localhost:8080/api/products/cheap"
 ```bash
 curl -s "http://localhost:8080/api/products/count?brand=Nivea"   # {"brand":"Nivea","count":3}
 ```
+
+## Повнотекстовий пошук
+
+```bash
+curl -s -G --data-urlencode "q=крем" http://localhost:8080/api/products/search
+curl -s -G --data-urlencode "q=nivea гель" http://localhost:8080/api/products/search   # лише «Гель для душу»
+```

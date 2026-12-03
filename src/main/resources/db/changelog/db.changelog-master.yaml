@@ -3,3 +3,4 @@ databaseChangeLog: # список міграцій
   - include: { file: db/changelog/changes/001-create-products.yaml } # 1: таблиця products
   - include: { file: db/changelog/changes/002-seed-products.yaml } # 2: стартові товари
   - include: { file: db/changelog/changes/003-view-and-function.yaml } # 3: VIEW і функція
+  - include: { file: db/changelog/changes/004-fts-search-vector.yaml } # 4: повнотекстовий пошук
