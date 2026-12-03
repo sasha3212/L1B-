@@ -53,6 +53,11 @@ public class JpaProductRepository implements ProductRepository {
     }
 
     @Override
+    public List<Product> search(String query) {
+        return jpa.search(query);
+    }
+
+    @Override
     public Optional<Product> findById(Long id) {
         return jpa.findById(id);
     }
