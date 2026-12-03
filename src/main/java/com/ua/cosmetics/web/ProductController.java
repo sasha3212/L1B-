@@ -27,6 +27,7 @@ import java.util.Map;
  * GET    /api/products/page         → сторінка: ?page=0&size=5&sort=price,desc&category=..
  * GET    /api/products/cheap        → дешевші за 200 грн (SQL VIEW products_cheap)
  * GET    /api/products/count?brand= → кількість товарів бренду (функція БД)
+ * GET    /api/products/search?q=    → повнотекстовий пошук
  * GET    /api/products/{id}         → один товар
  * POST   /api/products              → створити, 201
  * PUT    /api/products/{id}         → оновити, 200
@@ -63,6 +64,11 @@ public class ProductController {
     @GetMapping("/count")
     public Map<String, Object> count(@RequestParam String brand) {
         return Map.of("brand", brand, "count", service.countByBrand(brand));
+    }
+
+    @GetMapping("/search")
+    public List<ProductDto> search(@RequestParam String q) {
+        return service.search(q);
     }
 
     @GetMapping("/{id}")

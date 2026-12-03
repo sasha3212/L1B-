@@ -21,6 +21,8 @@ public interface ProductRepository {
 
     long countByBrand(String brand);
 
+    List<Product> search(String query);
+
     Product save(Product product);
 
     /** true — видалили, false — такого id не було. */

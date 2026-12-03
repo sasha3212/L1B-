@@ -43,6 +43,13 @@ public class ProductService {
         return repository.countByBrand(brand);
     }
 
+    public List<ProductDto> search(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        return repository.search(query.trim()).stream().map(ProductDto::from).toList();
+    }
+
     public ProductDto findById(Long id) {
         return repository.findById(id)
                 .map(ProductDto::from)
