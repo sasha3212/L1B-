@@ -2,6 +2,9 @@
 
 Навчальний REST API на Spring Boot 3.4 / Java 21.
 
+Кожне ПЗ — окрема гілка, злита в `main`: `pz1-1`, `pz1-2`, `pz1-4`, `pz1-5`, `pz2-1`, `pz2-3`, `pz2-5`.
+Подивитись стан після ПЗ: `git checkout pz2-1`. Приклади запитів — у `requests.md`.
+
 Запуск:
 
 ```bash
@@ -32,6 +35,7 @@ docker compose up -d        # PostgreSQL
 | `ProductService` | `ProductServiceTest` | список, фільтр, пошук за id, створення, 404 при оновленні й видаленні |
 | `ProductController` + `GlobalExceptionHandler` | `ProductControllerTest` | 200, 201, 400 (валідація, JSON, тип id), 404 |
 | `JpaProductRepository` | `ProductApiIntegrationTest` | запис у PostgreSQL |
+| `ProductJpaRepository` | `ProductJpaRepositoryTest` | пошук, view, функція, фільтр (ПЗ 2.5) |
 | `ProductDto`, `ProductRequest` | через тести сервісу і контролера | перетворення з/у `Product` |
 
 Не покрито: запуск `main` (лише `contextLoads`).
@@ -44,3 +48,9 @@ docker compose up -d        # PostgreSQL
 - `GET /api/products/cheap` — товари дешевші за 200 грн із view.
 - `GET /api/products/count?brand=Nivea` — виклик функції БД.
 - In-memory репозиторій прибрано: дані тепер лише в базі.
+
+## Повнотекстовий пошук (ПЗ 2.5)
+
+- Міграція `004`: згенерована колонка `search_vector` (tsvector) + GIN-індекс. Тригер не потрібен — колонка `GENERATED ALWAYS ... STORED`.
+- `GET /api/products/search?q=крем` — шукає за словами в назві, бренді й описі; спершу найрелевантніші (`ts_rank`).
+- `ProductJpaRepositoryTest` (`@DataJpaTest`) перевіряє запити на справжньому PostgreSQL.

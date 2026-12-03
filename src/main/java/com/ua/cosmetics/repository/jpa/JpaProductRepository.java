@@ -53,6 +53,11 @@ public class JpaProductRepository implements ProductRepository { // наш ре�
     }
 
     @Override // реалізація методу з інтерфейсу
+    public List<Product> search(String query) { // пошук
+        return jpa.search(query); // повнотекстовий запит
+    }
+
+    @Override // реалізація методу з інтерфейсу
     public Optional<Product> findById(Long id) { // пошук за id
         return jpa.findById(id); // готовий метод Spring Data
     }
