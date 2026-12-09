@@ -3,6 +3,7 @@ package com.ua.cosmetics.service; // пакет сервісів
 import com.ua.cosmetics.domain.Product; // сутність товару
 import com.ua.cosmetics.exception.ProductNotFoundException; // виняток «товар не знайдено»
 import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сховища товарів
+import com.ua.cosmetics.repository.mongo.ReviewRepository; // відгуки в MongoDB
 import com.ua.cosmetics.web.dto.PageDto; // DTO однієї сторінки
 import com.ua.cosmetics.web.dto.ProductDto; // DTO товару для відповіді
 import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
@@ -19,9 +20,11 @@ import java.util.List; // список
 public class ProductService { // сервіс товарів
 
     private final ProductRepository repository; // репозиторій, з яким працює сервіс
+    private final ReviewRepository reviews; // відгуки в MongoDB, щоб прибрати їх разом з товаром
 
-    public ProductService(ProductRepository repository) { // Spring передає репозиторій у конструктор
+    public ProductService(ProductRepository repository, ReviewRepository reviews) { // Spring передає обидва репозиторії
         this.repository = repository; // запам'ятовуємо репозиторій
+        this.reviews = reviews; // запам'ятовуємо репозиторій відгуків
     }
 
     public List<ProductDto> findAll(String category) { // список з необов'язковим фільтром за категорією
@@ -69,5 +72,6 @@ public class ProductService { // сервіс товарів
         if (!repository.deleteById(id)) { // якщо видалити не вдалося
             throw new ProductNotFoundException(id); // то товару не було → 404
         }
+        reviews.deleteByProductId(id); // видаляємо відгуки товару, інакше лишаться «сироти» в MongoDB
     }
 }
