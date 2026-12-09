@@ -3,6 +3,7 @@ package com.ua.cosmetics.service; // пакет тестів сервісу
 import com.ua.cosmetics.domain.Product; // сутність товару
 import com.ua.cosmetics.exception.ProductNotFoundException; // виняток «товар не знайдено»
 import com.ua.cosmetics.repository.ProductRepository; // інтерфейс сховища товарів
+import com.ua.cosmetics.repository.mongo.ReviewRepository; // відгуки в MongoDB
 import com.ua.cosmetics.web.dto.ProductRequest; // DTO тіла запиту POST/PUT
 import org.junit.jupiter.api.Test; // позначає метод як тест
 import org.junit.jupiter.api.extension.ExtendWith; // підключає розширення JUnit
@@ -27,6 +28,9 @@ class ProductServiceTest { // клас тестів сервісу
 
     @Mock // створюємо мок
     ProductRepository repository; // фальшивий репозиторій
+
+    @Mock // створюємо мок
+    ReviewRepository reviews; // фальшивий репозиторій відгуків
 
     @InjectMocks // створюємо сервіс і передаємо в нього мок
     ProductService service; // сервіс, який тестуємо

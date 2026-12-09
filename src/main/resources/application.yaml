@@ -13,6 +13,8 @@ spring: # налаштування Spring
   liquibase: # налаштування Liquibase
     change-log: classpath:db/changelog/db.changelog-master.yaml # головний файл зі списком міграцій
   data: # налаштування Spring Data
+    mongodb: # MongoDB з docker-compose.yml (відгуки)
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/cosmetics} # адреса MongoDB і назва бази
     web: # веб-частина Spring Data
       pageable: # налаштування пагінації
         max-page-size: 50 # більше 50 на сторінку не віддаємо

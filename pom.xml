@@ -41,6 +41,10 @@
             <artifactId>liquibase-core</artifactId> <!-- Liquibase: міграції бази -->
         </dependency>
         <dependency> <!-- одна бібліотека -->
+            <groupId>org.springframework.boot</groupId> <!-- група Spring Boot -->
+            <artifactId>spring-boot-starter-data-mongodb</artifactId> <!-- Spring Data MongoDB: @Document, MongoRepository -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
             <groupId>org.projectlombok</groupId> <!-- група бібліотеки -->
             <artifactId>lombok</artifactId> <!-- Lombok генерує геттери, сеттери, конструктори -->
             <optional>true</optional> <!-- не потрапляє в залежності інших проєктів -->
@@ -58,6 +62,11 @@
         <dependency> <!-- одна бібліотека -->
             <groupId>org.testcontainers</groupId> <!-- група Testcontainers -->
             <artifactId>postgresql</artifactId> <!-- модуль Testcontainers для PostgreSQL -->
+            <scope>test</scope> <!-- потрібна лише для тестів -->
+        </dependency>
+        <dependency> <!-- одна бібліотека -->
+            <groupId>org.testcontainers</groupId> <!-- група Testcontainers -->
+            <artifactId>mongodb</artifactId> <!-- модуль Testcontainers для MongoDB -->
             <scope>test</scope> <!-- потрібна лише для тестів -->
         </dependency>
     </dependencies>

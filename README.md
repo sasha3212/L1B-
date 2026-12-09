@@ -2,7 +2,7 @@
 
 Навчальний REST API на Spring Boot 3.4 / Java 21.
 
-Кожне ПЗ — окрема гілка, злита в `main`: `pz1-1`, `pz1-2`, `pz1-4`, `pz1-5`, `pz2-1`, `pz2-3`, `pz2-5`.
+Кожне ПЗ — окрема гілка, злита в `main`: `pz1-1`, `pz1-2`, `pz1-4`, `pz1-5`, `pz2-1`, `pz2-3`, `pz2-5`, `pz2-6`.
 Подивитись стан після ПЗ: `git checkout pz2-1`. Приклади запитів — у `requests.md`.
 
 Запуск:
@@ -54,3 +54,26 @@ docker compose up -d        # PostgreSQL
 - Міграція `004`: згенерована колонка `search_vector` (tsvector) + GIN-індекс. Тригер не потрібен — колонка `GENERATED ALWAYS ... STORED`.
 - `GET /api/products/search?q=крем` — шукає за словами в назві, бренді й описі; спершу найрелевантніші (`ts_rank`).
 - `ProductJpaRepositoryTest` (`@DataJpaTest`) перевіряє запити на справжньому PostgreSQL.
+
+## Відгуки в MongoDB (ПЗ 2.6)
+
+Товари лишаються в PostgreSQL, а відгуки на них лежать у MongoDB (колекція `reviews`). Це **polyglot persistence**: кожні дані зберігаються в тій базі, яка їм краще підходить.
+
+**Чому відгуки в MongoDB, а не в PostgreSQL:**
+- відгук — самостійний документ (автор, оцінка, текст, дата), його читають цілим, без `JOIN`;
+- структура може змінюватись (фото, «корисно/не корисно», відповіді магазину), а в MongoDB для нового поля не потрібна міграція;
+- відгуків багато, а суворих зв'язків і транзакцій, як у товарів (ціна `NUMERIC`, VIEW, FTS), вони не потребують.
+
+**Що зроблено:**
+- `docker-compose.yml` — додано контейнер `mongo:7`; `pom.xml` — `spring-boot-starter-data-mongodb`.
+- `Review` (`@Document("reviews")`, `@Id String id`) і поле `productId` — звичайне число, **не** зовнішній ключ.
+- `ReviewRepository extends MongoRepository` — CRUD готовий, плюс похідні методи `findByProductIdOrderByCreatedAtDesc` і `deleteByProductId`.
+- `ReviewService` перед додаванням перевіряє, що товар є в PostgreSQL (інакше 404). Так застосунок сам тримає узгодженість двох баз.
+- Під час видалення товару `ProductService` видаляє і його відгуки, щоб у MongoDB не лишилось «сиріт».
+- `ReviewApiIntegrationTest` — тест на справжніх PostgreSQL і MongoDB (Testcontainers). Перед кожним тестом колекція очищається.
+
+| Метод і шлях | Що робить | Код |
+|---|---|---|
+| `GET /api/products/{id}/reviews` | відгуки товару, найновіші першими | 200 / 404 |
+| `POST /api/products/{id}/reviews` | додати відгук | 201 / 400 / 404 |
+| `DELETE /api/reviews/{reviewId}` | видалити відгук | 204 / 404 |

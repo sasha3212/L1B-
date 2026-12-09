@@ -12,6 +12,13 @@ services: # список контейнерів
       - "5432:5432" # порт бази доступний на комп'ютері
     volumes: # томи
       - pgdata:/var/lib/postgresql/data # дані бази зберігаються в томі pgdata
+  mongo: # контейнер з MongoDB (відгуки)
+    image: mongo:7 # образ MongoDB 7
+    ports: # порти
+      - "27017:27017" # порт MongoDB доступний на комп'ютері
+    volumes: # томи
+      - mongodata:/data/db # дані MongoDB зберігаються в томі mongodata
 
 volumes: # томи
   pgdata: # том для даних бази
+  mongodata: # том для даних MongoDB

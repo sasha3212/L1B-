@@ -1,6 +1,7 @@
 package com.ua.cosmetics.web; // пакет веб-шару
 
 import com.ua.cosmetics.exception.ProductNotFoundException; // виняток «товар не знайдено»
+import com.ua.cosmetics.exception.ReviewNotFoundException; // виняток «відгук не знайдено»
 import com.ua.cosmetics.web.dto.ErrorResponse; // формат відповіді з помилкою
 import org.springframework.data.mapping.PropertyReferenceException; // виняток: немає такого поля
 import org.springframework.http.HttpStatus; // HTTP-статуси (200, 404...)
@@ -21,6 +22,12 @@ public class GlobalExceptionHandler { // клас обробки помилок
     @ExceptionHandler(ProductNotFoundException.class) // ловимо «товар не знайдено»
     @ResponseStatus(HttpStatus.NOT_FOUND) // відповідаємо статусом 404
     public ErrorResponse notFound(ProductNotFoundException ex) { // метод для 404
+        return new ErrorResponse(404, ex.getMessage()); // тіло з текстом помилки
+    }
+
+    @ExceptionHandler(ReviewNotFoundException.class) // ловимо «відгук не знайдено»
+    @ResponseStatus(HttpStatus.NOT_FOUND) // відповідаємо статусом 404
+    public ErrorResponse reviewNotFound(ReviewNotFoundException ex) { // метод для 404 відгуку
         return new ErrorResponse(404, ex.getMessage()); // тіло з текстом помилки
     }
 
