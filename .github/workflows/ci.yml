@@ -1,0 +1,39 @@
+# CI-пайплайн: на кожен push і pull request GitHub збирає проєкт і запускає всі тести.
+# Тести з Testcontainers піднімають PostgreSQL і MongoDB у Docker — на ubuntu-latest Docker уже є.
+name: CI # назва пайплайну у вкладці Actions
+
+on: # коли запускати
+  push: # при кожному push
+    branches: ["**"] # у будь-яку гілку
+  pull_request: # при відкритті або оновленні pull request
+  workflow_dispatch: # і вручну кнопкою «Run workflow»
+
+jobs: # список задач
+  build: # одна задача: збірка і тести
+    runs-on: ubuntu-latest # віртуальна машина Ubuntu від GitHub
+    steps: # кроки по черзі
+      - name: Завантажити код # крок 1
+        uses: actions/checkout@v4 # копіює репозиторій на машину
+
+      - name: Встановити JDK 21 # крок 2
+        uses: actions/setup-java@v4 # готова дія для Java
+        with: # параметри дії
+          distribution: temurin # збірка JDK від Eclipse Temurin
+          java-version: "21" # версія Java, як у pom.xml
+          cache: maven # кешує ~/.m2, щоб не качати бібліотеки щоразу
+
+      - name: Зібрати і запустити тести # крок 3
+        run: ./mvnw -B verify # компіляція, усі тести, збірка jar; -B — без інтерактиву
+
+      - name: Зберегти звіти тестів # крок 4
+        if: always() # навіть якщо тести впали
+        uses: actions/upload-artifact@v4 # прикріплює файли до запуску
+        with: # параметри дії
+          name: test-reports # назва архіву в запуску
+          path: target/surefire-reports/ # звіти JUnit
+
+      - name: Зберегти jar # крок 5
+        uses: actions/upload-artifact@v4 # прикріплює файли до запуску
+        with: # параметри дії
+          name: cosmetics-jar # назва архіву в запуску
+          path: target/*.jar # зібраний застосунок

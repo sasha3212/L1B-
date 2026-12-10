@@ -1,5 +1,7 @@
 # Магазин косметики
 
+[![CI](https://github.com/sasha3212/L1B-/actions/workflows/ci.yml/badge.svg)](https://github.com/sasha3212/L1B-/actions/workflows/ci.yml)
+
 Навчальний REST API на Spring Boot 3.4 / Java 21.
 
 Кожне ПЗ — окрема гілка, злита в `main`: `pz1-1`, `pz1-2`, `pz1-4`, `pz1-5`, `pz2-1`, `pz2-3`, `pz2-5`, `pz2-6`.
@@ -77,3 +79,12 @@ docker compose up -d        # PostgreSQL
 | `GET /api/products/{id}/reviews` | відгуки товару, найновіші першими | 200 / 404 |
 | `POST /api/products/{id}/reviews` | додати відгук | 201 / 400 / 404 |
 | `DELETE /api/reviews/{reviewId}` | видалити відгук | 204 / 404 |
+
+## CI-пайплайн (GitHub Actions)
+
+Файл `.github/workflows/ci.yml`. На кожен push і pull request GitHub:
+1. завантажує код і ставить JDK 21 (з кешем Maven);
+2. виконує `./mvnw -B verify`: компіляція, усі тести (включно з Testcontainers: PostgreSQL і MongoDB у Docker), збірка jar;
+3. прикріплює до запуску звіти тестів (`test-reports`) і зібраний jar (`cosmetics-jar`).
+
+Результати: вкладка **Actions** на GitHub, статус видно на значку вгорі README. Запустити вручну можна кнопкою **Run workflow**.
